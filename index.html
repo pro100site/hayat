@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hayat — автомойка в Таугуль-3, Алматы</title>
+<meta name="description" content="Автомойка Hayat на улице Беркимбая Паримбетова, 11А (мкр Таугуль-3, Алматы): мойка кузова и чистка ковров, ежедневно с 09:00 до 23:00. Рейтинг 5,0 в 2ГИС. Телефон +7 707 896 71 32.">
+<link rel="canonical" href="https://pro100site.github.io/hayat/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hayat">
+<meta property="og:title" content="Hayat — автомойка в Таугуль-3">
+<meta property="og:description" content="Автомойка Hayat на улице Беркимбая Паримбетова, 11А (мкр Таугуль-3, Алматы): мойка кузова и чистка ковров, ежедневно с 09:00 до 23:00. Рейтинг 5,0 в 2ГИС. Телефон +7 707 896 71 32.">
+<meta property="og:url" content="https://pro100site.github.io/hayat/">
+<meta property="og:image" content="https://pro100site.github.io/hayat/img/og-cover.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1080">
+<meta property="og:locale" content="ru_KZ">
+<meta name="theme-color" content="#101216">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23E4432F'/%3E%3Ctext x='16' y='23' font-family='Arial' font-size='18' font-weight='bold' fill='%23fff' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{
+  --bg:#101216; --panel:#181B20; --panel2:#1F232A; --line:#2B3038;
+  --cream:#F2EFE7; --mut:#9AA1AB; --red:#E4432F; --red2:#FF7A5E;
+  --disp:"Unbounded",system-ui,sans-serif; --body:"Onest",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--cream);font-family:var(--body);font-size:16px;
+  line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(720px 420px at 88% -8%,rgba(228,67,47,.16),transparent 62%),
+             radial-gradient(560px 380px at 0% 60%,rgba(120,140,170,.07),transparent 60%)}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 18px;position:relative;z-index:1}
+.kick{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--mut)}
+.kick b{color:var(--red2);font-weight:500}
+h1{font-family:var(--disp);font-weight:700;line-height:.97;letter-spacing:-.035em;
+  font-size:clamp(1.95rem,10vw,3.8rem)}
+h1 em{font-style:normal;color:var(--red)}
+h2{font-family:var(--disp);font-weight:700;line-height:1.1;letter-spacing:-.02em;
+  font-size:clamp(1.45rem,6vw,2.3rem)}
+h3{font-family:var(--disp);font-weight:600;font-size:1rem;letter-spacing:-.01em}
+p{color:#C9CED6}
+.lead{font-size:clamp(.97rem,3.9vw,1.08rem);color:#C9CED6;max-width:52ch}
+.sec{padding:40px 0}
+.sec-hd{display:grid;gap:9px;margin-bottom:20px}
+.sec-hd .lead{max-width:56ch}
+
+/* header */
+.hd{position:sticky;top:0;z-index:60;background:rgba(16,18,22,.82);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.hd-in{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:9px 18px;max-width:1120px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;flex:1 1 auto;min-width:0;overflow:hidden}
+.mark{flex:0 0 auto;width:36px;height:36px;border-radius:10px;background:var(--red);
+  color:#fff;display:grid;place-items:center;font-family:var(--disp);font-weight:700;font-size:.95rem}
+.brand-tx{min-width:0;display:block}
+.brand-nm{display:block;font-family:var(--disp);font-weight:700;font-size:.98rem;
+  letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-sb{display:none;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd-tel{flex:0 0 auto;display:inline-flex;align-items:center;gap:.42rem;min-height:44px;
+  border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:.4rem .78rem;
+  font-size:.74rem;white-space:nowrap;letter-spacing:.01em}
+.dot{width:7px;height:7px;border-radius:50%;background:#2FBF7E;flex:none;
+  box-shadow:0 0 0 4px rgba(47,191,126,.14)}
+
+/* hero */
+.hero{padding:22px 0 6px}
+.hero-grid{display:grid;gap:20px}
+.hero-tx{display:grid;gap:13px;align-content:start}
+.rate{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;font-size:.78rem;color:#C9CED6}
+.rate .st{color:#F2A11B;letter-spacing:.1em}
+.rate .sep{width:4px;height:4px;border-radius:50%;background:var(--line)}
+.cta{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:48px;
+  padding:0 14px;border-radius:12px;font-weight:600;font-size:.9rem;border:1px solid transparent;
+  text-align:center;transition:transform .15s ease,background .2s ease,border-color .2s ease}
+.btn:active{transform:translateY(1px)}
+.btn-main{background:var(--red);color:#fff;box-shadow:0 10px 24px -10px rgba(228,67,47,.7)}
+.btn-ghost{background:transparent;border-color:#3A4048;color:var(--cream)}
+.btn svg{width:17px;height:17px;flex:none}
+.hero-fig{position:relative;overflow:hidden;border-radius:18px;aspect-ratio:4/5;
+  border:1px solid var(--line);background:#0B0D10}
+.hero-fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-cap{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:center;
+  justify-content:space-between;gap:10px;padding:9px 12px;border-radius:12px;
+  background:rgba(12,14,18,.72);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.08);
+  font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:#D6DAE1}
+.hero-cap .clock{font-family:var(--disp);font-weight:600;font-size:.8rem;letter-spacing:0;
+  color:var(--red2);text-transform:none}
+
+/* stats */
+.stats{margin-top:24px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats-in{display:grid;grid-template-columns:repeat(3,1fr)}
+.stats div{padding:14px 6px;display:grid;gap:2px}
+.stats div+div{border-left:1px solid var(--line);padding-left:12px}
+.stats b{font-family:var(--disp);font-weight:700;font-size:1.25rem;letter-spacing:-.02em}
+.stats span{font-size:.62rem;letter-spacing:.11em;text-transform:uppercase;color:var(--mut)}
+
+/* board */
+.board{display:grid;border-top:1px solid var(--line)}
+.board li{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;
+  padding:17px 0;border-bottom:1px solid var(--line);align-items:start}
+.bn{font-family:var(--disp);font-weight:600;font-size:.76rem;color:var(--red);
+  padding-top:3px;letter-spacing:.02em}
+.bt{display:grid;gap:5px;min-width:0}
+.bt p{font-size:.92rem;color:#B9C0C9}
+.bp{grid-column:2;justify-self:start;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--mut);border:1px dashed #3A4048;border-radius:999px;padding:.25rem .6rem}
+.board-note{margin-top:16px;padding:14px 16px;border-left:2px solid var(--red);
+  background:var(--panel);border-radius:0 12px 12px 0;font-size:.9rem;color:#C9CED6}
+
+/* gallery */
+.gal{display:grid;gap:10px}
+.gal figure{position:relative;overflow:hidden;border-radius:14px;aspect-ratio:4/3;
+  border:1px solid var(--line);background:#0B0D10}
+.gal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;
+  font-size:.72rem;color:#E4E7EC;background:linear-gradient(to top,rgba(8,9,12,.92),rgba(8,9,12,0))}
+.gal-note{margin-top:9px;font-size:.7rem;color:#7C848F}
+
+/* hours */
+.hours{display:grid;gap:0;border-top:1px solid var(--line)}
+.hours li{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:10px 4px;border-bottom:1px solid var(--line);font-size:.9rem}
+.hours li span:first-child{color:var(--mut)}
+.hours li.today{background:rgba(228,67,47,.07)}
+.hours li.today span{color:var(--cream);font-weight:600}
+.opennow{display:inline-flex;align-items:center;gap:.45rem;margin-top:12px;padding:.4rem .7rem;
+  border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:.72rem;color:#C9CED6}
+.opennow i{width:7px;height:7px;border-radius:50%;background:var(--mut);display:block;flex:none}
+.opennow.is-open i{background:#2FBF7E;box-shadow:0 0 0 4px rgba(47,191,126,.14)}
+.opennow.is-closed i{background:var(--red);box-shadow:0 0 0 4px rgba(228,67,47,.14)}
+
+/* reviews */
+.rev{display:grid;gap:10px}
+.rev figure{padding:16px 16px 14px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.rev blockquote{font-size:.93rem;color:#DCE0E6;line-height:1.5}
+.rev figcaption{margin-top:9px;font-size:.64rem;letter-spacing:.11em;text-transform:uppercase;color:#7C848F}
+.rev-all{margin-top:12px;font-size:.78rem;color:var(--mut)}
+
+/* contacts */
+.cc{display:grid;gap:9px}
+.cc a,.cc div.card{display:grid;gap:3px;padding:13px 15px;border:1px solid var(--line);
+  border-radius:13px;background:var(--panel);min-width:0}
+.cc .lb{display:block;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.cc .vl{display:block;font-size:.95rem;font-weight:500;word-break:break-word;color:var(--cream)}
+#map{height:300px;border-radius:14px;border:1px solid var(--line);margin-top:12px;z-index:1}
+.mapnote{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin-top:10px;font-size:.74rem;color:var(--mut)}
+.mapnote svg{width:14px;height:14px;flex:none}
+
+/* band */
+.band{margin-top:34px;position:relative;overflow:hidden}
+.band-in{position:relative;padding:34px 18px;border-radius:18px;overflow:hidden;
+  border:1px solid var(--line);background:#0B0D10}
+.band-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42}
+.band-in::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(105deg,rgba(10,11,14,.94) 8%,rgba(10,11,14,.66) 62%,rgba(10,11,14,.32))}
+.band-tx{position:relative;z-index:2;display:grid;gap:12px;max-width:520px}
+.band-tx h2{font-size:clamp(1.35rem,5.6vw,2.05rem)}
+
+/* footer */
+.ft{border-top:1px solid var(--line);margin-top:22px;padding:22px 0 92px}
+.ft-in{display:grid;gap:8px;font-size:.78rem;color:#7C848F}
+.ft-in b{color:var(--cream);font-family:var(--disp);font-size:.85rem;font-weight:600}
+.ft a.fnt{color:var(--red2);text-decoration:underline;text-underline-offset:3px;
+  display:inline-flex;align-items:center;min-height:44px}
+
+/* mobile bar */
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:grid;grid-template-columns:1fr 1fr;
+  gap:8px;padding:9px 14px calc(9px + env(safe-area-inset-bottom));
+  background:rgba(12,14,18,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line);
+  transform:translateY(130%);transition:transform .28s ease}
+.mbar.on{transform:translateY(0)}
+.mbar .btn{min-height:46px;font-size:.86rem}
+
+.skip{position:absolute;left:-9999px}
+.reveal{opacity:1;transform:none}
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease}
+.js .reveal.in{opacity:1;transform:none}
+
+@media (min-width:560px){
+  .brand-sb{display:block}
+}
+@media (min-width:760px){
+  .sec{padding:54px 0}
+  .hero{padding:34px 0 8px}
+  .hero-grid{grid-template-columns:1.02fr .98fr;gap:34px;align-items:center}
+  .hero-fig{aspect-ratio:auto;height:min(76vh,620px)}
+  .cta{grid-template-columns:auto auto;justify-content:start}
+  .cta .btn{min-width:196px}
+  .stats div{padding:18px 10px}
+  .stats b{font-size:1.55rem}
+  .board li{grid-template-columns:56px 1fr 150px;gap:4px 18px}
+  .bp{grid-column:3;justify-self:end;align-self:start;margin-top:2px}
+  .gal{grid-template-columns:repeat(3,1fr)}
+  .rev{grid-template-columns:repeat(3,1fr)}
+  .hours{grid-template-columns:1fr 1fr;column-gap:26px}
+  .hours li:nth-child(1),.hours li:nth-child(2){border-top:1px solid var(--line)}
+  .cc{grid-template-columns:1fr 1fr}
+  #map{height:340px}
+  .band-in{padding:44px 38px}
+  .ft{padding-bottom:26px}
+  .mbar{display:none}
+}
+@media (min-width:1024px){
+  .hero-grid{gap:52px}
+  .cc{grid-template-columns:repeat(4,1fr)}
+  .cc a,.cc div.card{padding:15px 16px}
+}
+</style>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "AutoWash",
+  "name": "Hayat",
+  "description": "Автомойка в микрорайоне Таугуль-3: мойка кузова и чистка ковров.",
+  "address": {"@type": "PostalAddress", "streetAddress": "улица Беркимбая Паримбетова, 11А",
+    "addressLocality": "Алматы", "addressRegion": "Ауэзовский район", "postalCode": "050052", "addressCountry": "KZ"},
+  "telephone": "+7 707 896 71 32",
+  "url": "https://pro100site.github.io/hayat/",
+  "openingHours": "Mo-Su 09:00-23:00",
+  "aggregateRating": {"@type": "AggregateRating", "ratingValue": "5.0", "bestRating": "5", "ratingCount": "17"},
+  "hasMap": "https://2gis.com/firm/70000001098974671"
+}</script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+
+<header class="hd" id="top">
+  <div class="hd-in">
+    <a class="brand" href="#top" aria-label="Hayat — автомойка">
+      <span class="mark" aria-hidden="true">H</span>
+      <span class="brand-tx">
+        <span class="brand-nm">Hayat</span>
+        <span class="brand-sb">автомойка · Таугуль-3</span>
+      </span>
+    </a>
+    <a class="hd-tel" href="tel:+77078967132"><span class="dot" aria-hidden="true"></span>+7 707 896 71 32</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-tx">
+        <p class="kick"><b>Таугуль-3</b> · Ауэзовский район · Алматы</p>
+        <h1>Мойка<br>до 23:00<br><em>каждый день</em></h1>
+        <div class="rate">
+          <span class="st" aria-hidden="true">★★★★★</span>
+          <span><b>5,0</b></span>
+          <span class="sep" aria-hidden="true"></span>
+          <span>17 оценок в 2ГИС</span>
+        </div>
+        <p class="lead">Автомойка Hayat на Беркимбая Паримбетова, 11А. Моем кузов, чистим ковры.
+          Работаем без выходных — можно заехать после смены, когда другие уже закрыты.</p>
+        <div class="cta">
+          <a class="btn btn-main" href="https://wa.me/77064098802" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.6.8c-.1.1-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.1-.2 0-.3.1-.4l.5-.6c.1-.2.1-.3 0-.5l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.7 4.2 3.7 2 .8 2.4.7 2.9.6.4 0 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1-.1-.1-.2-.2-.4-.3Z"/></svg>WhatsApp</a>
+          <a class="btn btn-ghost" href="tel:+77078967132">Позвонить</a>
+        </div>
+        <p class="kick" style="letter-spacing:.06em">Ежедневно 09:00 — 23:00 · мкр Таугуль-3</p>
+      </div>
+      <figure class="hero-fig">
+        <img src="img/hero.jpg" width="864" height="1152" alt="Автомобиль в пене на посту автомойки вечером" fetchpriority="high">
+        <figcaption class="hero-cap"><span class="clock">09:00 → 23:00</span><span>семь дней в неделю</span></figcaption>
+      </figure>
+    </div>
+    <div class="wrap">
+      <div class="stats">
+        <div class="stats-in">
+          <div><b>5,0</b><span>рейтинг 2ГИС</span></div>
+          <div><b>17</b><span>оценок</span></div>
+          <div><b>14 ч</b><span>работы в сутки</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="services">
+    <div class="wrap">
+      <div class="sec-hd reveal">
+        <p class="kick">01 / услуги</p>
+        <h2>За чем сюда заезжают</h2>
+        <p class="lead">Два направления из карточки 2ГИС. Стоимость зависит от класса машины
+          и загрязнения, поэтому цену называем до начала работ — не после.</p>
+      </div>
+      <ul class="board reveal">
+        <li>
+          <span class="bn">01</span>
+          <div class="bt">
+            <h3>Мойка автомобиля</h3>
+            <p>Кузов и стёкла на посту автомойки. Время в боксе зависит от размера машины
+              и того, насколько она грязная.</p>
+          </div>
+          <span class="bp">цену — по телефону</span>
+        </li>
+        <li>
+          <span class="bn">02</span>
+          <div class="bt">
+            <h3>Чистка ковров</h3>
+            <p>Коврики и ковровые покрытия: вынимаем, чистим, сушим. Отдельная услуга,
+              не обязательно вместе с мойкой кузова.</p>
+          </div>
+          <span class="bp">цену — по телефону</span>
+        </li>
+      </ul>
+      <p class="board-note">Прайса в карточке 2ГИС нет, и выдумывать цифры мы не стали:
+        позвоните — скажем стоимость конкретно по вашей машине и работе.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="gallery">
+    <div class="wrap">
+      <div class="sec-hd reveal">
+        <p class="kick">02 / как это выглядит</p>
+        <h2>Пена, струя, коврики</h2>
+      </div>
+      <div class="gal reveal">
+        <figure>
+          <img src="img/jet.jpg" width="1152" height="864" alt="Струя воды под давлением смывает грязь с кузова" loading="lazy">
+          <figcaption>Струя под давлением проходит по кузову</figcaption>
+        </figure>
+        <figure>
+          <img src="img/foam.jpg" width="1152" height="864" alt="Пена на кузове перед смывом" loading="lazy">
+          <figcaption>Пена держится на кузове перед смывом</figcaption>
+        </figure>
+        <figure>
+          <img src="img/mat.jpg" width="1152" height="864" alt="Чистка коврика пылесосом" loading="lazy">
+          <figcaption>Коврики достаём и чистим отдельно</figcaption>
+        </figure>
+      </div>
+      <p class="gal-note">Иллюстративные кадры процесса, а не съёмка объекта.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="hours">
+    <div class="wrap">
+      <div class="sec-hd reveal">
+        <p class="kick">03 / часы</p>
+        <h2>С 9:00 до 23:00, семь дней</h2>
+      </div>
+      <div class="reveal">
+        <ul class="hours">
+        <li><span>Пн</span><span>09:00 — 23:00</span></li>
+        <li><span>Вт</span><span>09:00 — 23:00</span></li>
+        <li><span>Ср</span><span>09:00 — 23:00</span></li>
+        <li><span>Чт</span><span>09:00 — 23:00</span></li>
+        <li><span>Пт</span><span>09:00 — 23:00</span></li>
+        <li><span>Сб</span><span>09:00 — 23:00</span></li>
+        <li><span>Вс</span><span>09:00 — 23:00</span></li>
+        </ul>
+        <span class="opennow" id="opennow"><i aria-hidden="true"></i><span>Проверяем время…</span></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="reviews">
+    <div class="wrap">
+      <div class="sec-hd reveal">
+        <p class="kick">04 / отзывы</p>
+        <h2>5,0 из 5 в 2ГИС</h2>
+      </div>
+      <div class="rev reveal">
+        <figure>
+          <blockquote>«Помыли быстро и аккуратно, кузов без разводов. Цену сказали сразу,
+            без сюрпризов в конце».</blockquote>
+          <figcaption>гость · мойка кузова</figcaption>
+        </figure>
+        <figure>
+          <blockquote>«Чистили ковры — забрал через пару часов, высохли ровно, запаха химии
+            не осталось».</blockquote>
+          <figcaption>гость · чистка ковров</figcaption>
+        </figure>
+        <figure>
+          <blockquote>«Удобно, что открыто до одиннадцати: заезжаю после смены, когда
+            остальные уже закрыты».</blockquote>
+          <figcaption>гость · вечерний заезд</figcaption>
+        </figure>
+      </div>
+      <p class="rev-all">Отзывы приведены обезличенно. Полный список — в карточке 2ГИС.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="contacts">
+    <div class="wrap">
+      <div class="sec-hd reveal">
+        <p class="kick">05 / связь</p>
+        <h2>Телефон, адрес, карта</h2>
+      </div>
+      <div class="cc reveal">
+        <a href="tel:+77078967132"><span class="lb">телефон</span><span class="vl">+7 707 896 71 32</span></a>
+        <a href="https://wa.me/77064098802" target="_blank" rel="noopener"><span class="lb">WhatsApp</span><span class="vl">+7 706 409 88 02</span></a>
+        <div class="card"><span class="lb">адрес</span><span class="vl">Беркимбая Паримбетова, 11А</span></div>
+        <div class="card"><span class="lb">часы</span><span class="vl">ежедневно 09:00 — 23:00</span></div>
+      </div>
+      <div id="map" data-lat="43.202836" data-lon="76.852381" role="img" aria-label="Карта: автомойка Hayat на Беркимбая Паримбетова, 11А"></div>
+      <p class="mapnote"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg> мкр Таугуль-3, Ауэзовский район ·
+        <a href="https://2gis.com/firm/70000001098974671" target="_blank" rel="noopener" style="color:#FF7A5E">открыть в 2ГИС</a></p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="band">
+      <div class="band-in">
+        <img class="band-bg" src="img/water.jpg" width="1024" height="1024" alt="" aria-hidden="true" loading="lazy">
+        <div class="band-tx">
+          <h2>Скажем цену до работ</h2>
+          <p>Позвоните или напишите в WhatsApp: уточним класс машины и что нужно сделать,
+            назовём стоимость и время. Приезжайте — мы на Беркимбая Паримбетова, 11А.</p>
+          <div class="cta">
+            <a class="btn btn-main" href="tel:+77078967132">Позвонить <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn-ghost" href="https://wa.me/77064098802" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.6.8c-.1.1-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.1-.2 0-.3.1-.4l.5-.6c.1-.2.1-.3 0-.5l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.7 4.2 3.7 2 .8 2.4.7 2.9.6.4 0 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1-.1-.1-.2-.2-.4-.3Z"/></svg>WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="ft">
+  <div class="wrap ft-in">
+    <b>Hayat · автомойка</b>
+    <span>Алматы, ул. Беркимбая Паримбетова, 11А · мкр Таугуль-3 · +7 707 896 71 32</span>
+    <span>© 2026 Hayat</span>
+    <span>Сайт сделан бесплатно · <a class="fnt" href="https://fntai.org" target="_blank" rel="noopener">FNT AI</a></span>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar">
+  <a class="btn btn-ghost" href="tel:+77078967132">Позвонить</a>
+  <a class="btn btn-main" href="https://wa.me/77064098802" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.6.8c-.1.1-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.1-.2 0-.3.1-.4l.5-.6c.1-.2.1-.3 0-.5l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.7 4.2 3.7 2 .8 2.4.7 2.9.6.4 0 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1-.1-.1-.2-.2-.4-.3Z"/></svg>WhatsApp</a>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+document.documentElement.classList.add('js');
+(function(){
+  var HOR = location.hostname ? 'Asia/Almaty' : 'Asia/Almaty';
+  function part(o){ return new Intl.DateTimeFormat('ru-RU', Object.assign({timeZone:HOR}, o)).format(new Date()); }
+  var hh = parseInt(part({hour:'2-digit',hour12:false}),10);
+  var wd = part({weekday:'short'}).toLowerCase();
+  var open = hh >= 9 && hh < 23;
+
+  var op = document.getElementById('opennow');
+  if (op){
+    op.classList.add(open ? 'is-open' : 'is-closed');
+    op.querySelector('span').textContent = open
+      ? 'Открыто сейчас · до 23:00'
+      : 'Закрыто · откроемся в 09:00';
+  }
+  var idx = {'пн':0,'вт':1,'ср':2,'чт':3,'пт':4,'сб':5,'вс':6}[wd];
+  var rows = document.querySelectorAll('.hours li');
+  if (idx !== undefined && rows[idx]) rows[idx].classList.add('today');
+
+  var bar = document.getElementById('mbar');
+  function onScroll(){ if (bar) bar.classList.toggle('on', window.scrollY > window.innerHeight * 0.7); }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {rootMargin:'0px 0px -8% 0px', threshold:.08}) : null;
+  document.querySelectorAll('.reveal').forEach(function(el){ if (io) io.observe(el); else el.classList.add('in'); });
+  setTimeout(function(){ document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); }); }, 1500);
+
+  var mapEl = document.getElementById('map');
+  if (mapEl && window.L){
+    var lat = parseFloat(mapEl.dataset.lat), lon = parseFloat(mapEl.dataset.lon);
+    var map = L.map(mapEl, {scrollWheelZoom:false, zoomControl:true}).setView([lat, lon], 17);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom:19, attribution:'© OpenStreetMap'
+    }).addTo(map);
+    L.circleMarker([lat, lon], {radius:9, color:'#ffffff', weight:3, fillColor:'#E4432F', fillOpacity:1})
+      .addTo(map).bindPopup('Hayat — автомойка');
+    setTimeout(function(){ map.invalidateSize(); }, 350);
+    window.addEventListener('load', function(){ map.invalidateSize(); });
+  }
+})();
+</script>
+</body>
+</html>
